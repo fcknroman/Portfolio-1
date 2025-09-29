@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfolio of Aditya Roman — Web Developer / Designer / Student" />
+
+  <!-- Title -->
+  <title>Aditya Roman — Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" 
+    rel="stylesheet"
+  >
+
+  <!-- Custom Styles -->
+  <style>
+    :root { --accent: #7c3aed; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Subtle entrance animation */
+    .fade-up {
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all .45s cubic-bezier(.2,.9,.2,1);
+    }
+    .fade-up.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased">
+  <!-- Wrapper -->
+  <div class="min-h-screen max-w-5xl mx-auto p-6">
+
+    <!-- ================= HEADER ================= -->
+    <header class="flex items-center justify-between py-6">
+      <!-- Logo / Name -->
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-600 to-pink-500 flex items-center justify-center text-white font-bold">
+          AR
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold">Aditya Roman</h1>
+          <p class="text-xs text-slate-500">Web Developer • Designer • Problem Solver</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-4 text-sm">
+        <a href="#projects" class="hover:underline">Projects</a>
+        <a href="#about" class="hover:underline">About</a>
+        <a href="#skills" class="hover:underline">Skills</a>
+        <a href="#contact" class="px-4 py-2 rounded-md border border-slate-200 hover:bg-slate-50">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md border">
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             class="h-5 w-5" fill="none" viewBox="0 0 24 24" 
+             stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- ================= MOBILE NAV ================= -->
+    <div id="mobileMenu" class="md:hidden hidden mb-4">
+      <nav class="flex flex-col gap-2">
+        <a href="#projects" class="block py-2">Projects</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#skills" class="block py-2">Skills</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </nav>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="grid md:grid-cols-2 gap-8 items-center py-10">
+      <!-- Intro -->
+      <div>
+        <p class="text-sm text-slate-500 mb-2">Hi, my name is</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
+          Aditya Roman
+        </h2>
+        <p class="text-lg text-slate-700 mb-6 max-w-xl">
+          I build thoughtful, accessible web experiences. I'm a web developer 
+          focused on front-end, performance, and clean design. Currently open 
+          to internships and freelance projects.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex gap-3">
+          <a href="#projects" 
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-violet-600 to-indigo-500 text-white shadow-md">
+            See projects
+          </a>
+          <a href="#contact" 
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-md border">
+            Get in touch
+          </a>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="mt-6 text-sm text-slate-500">
+          Quick links: 
+          <a href="/resume.pdf" class="underline">Resume</a> • 
+          <a href="#skills" class="underline">Skills</a>
+        </div>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="flex justify-center md:justify-end">
+        <div class="w-64 p-4 rounded-2xl shadow-lg text-center">
+          <!-- Profile Image -->
+          <div class="relative">
+            <img id="profileImg" 
+                 src="https://via.placeholder.com/240" 
+                 alt="profile" 
+                 class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-white shadow-md" />
+            
+            <!-- Upload Button -->
+            <label for="imgUpload" 
+                   class="absolute -bottom-2 right-8 bg-white p-1 rounded-full border cursor-pointer" 
+                   title="Upload preview">
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                   class="h-5 w-5" fill="none" viewBox="0 0 24 24" 
+                   stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12v8M8 8l4-4 4 4M12 4v12" />
+              </svg>
+            </label>
+            <input id="imgUpload" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Name -->
+          <h3 class="mt-4 font-semibold">Aditya Roman</h3>
+          <p class="text-xs text-slate-500">Front-end Developer</p>
+
+          <!-- Social Links -->
+          <div class="mt-4 flex justify-center gap-3 text-sm">
+            <a href="#" aria-label="GitHub" title="GitHub" 
+               class="p-2 border rounded-full">[GitHub SVG]</a>
+            <a href="#" aria-label="LinkedIn" title="LinkedIn" 
+               class="p-2 border rounded-full">[LinkedIn SVG]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="py-12">
+      <h3 class="text-2xl font-semibold mb-6">Projects</h3>
+      
+      <div class="grid sm:grid-cols-2 gap-6">
+        <!-- Project Card -->
+        <article class="p-4 border rounded-lg shadow-sm hover:shadow-md transition">
+          <h4 class="font-semibold">Project One</h4>
+          <p class="text-sm text-slate-600 mt-2">
+            Short description of the project: what it does, tech used, 
+            and one key achievement or link.
+          </p>
+          <div class="mt-3 flex items-center gap-3">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100">HTML</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100">CSS</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100">JavaScript</span>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <a href="#" class="text-sm underline">Live</a>
+            <a href="#" class="text-sm underline">Source</a>
+          </div>
+        </article>
+
+        <!-- Project Card -->
+        <article class="p-4 border rounded-lg shadow-sm hover:shadow-md transition">
+          <h4 class="font-semibold">Project Two</h4>
+          <p class="text-sm text-slate-600 mt-2">
+            Short description — perhaps a small interactive app or a 
+            design system component.
+          </p>
+          <div class="mt-3 flex items-center gap-3">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100">React</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100">API</span>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <a href="#" class="text-sm underline">Live</a>
+            <a href="#" class="text-sm underline">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-12">
+      <h3 class="text-2xl font-semibold mb-4">About Me</h3>
+      <p class="text-slate-700 max-w-3xl">
+        A short paragraph about you: your background, what you enjoy building, 
+        the kind of problems you like to solve, and any notable achievements. 
+        Keep it concise and human — hiring managers read it.
+      </p>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-6">
+        <!-- Experience -->
+        <div class="p-4 border rounded-lg">
+          <h4 class="font-semibold mb-2">Experience</h4>
+          <ul class="text-sm text-slate-600">
+            <li>• B-Tech CS & IT : 2024-28</li>
+          </ul>
+        </div>
+
+        <!-- Education -->
+        <div class="p-4 border rounded-lg">
+          <h4 class="font-semibold mb-2">Education</h4>
+          <p class="text-sm text-slate-600">Degree • University • Year</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="py-12">
+      <h3 class="text-2xl font-semibold mb-4">Skills</h3>
+      <div class="flex flex-wrap gap-3">
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">HTML</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">CSS</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">JavaScript</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">React</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">Node.js</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-100 text-sm">SQL</span>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="py-12">
+      <h3 class="text-2xl font-semibold mb-4">Contact</h3>
+      <p class="text-slate-600 mb-4">
+        Interested in working together? Fill out the form or email me at 
+        <a href="mailto:your.email@example.com" class="underline">your.email@example.com</a>.
+      </p>
+
+      <form id="contactForm" class="grid sm:grid-cols-2 gap-4 max-w-3xl">
+        <input name="name" placeholder="Your name" required class="p-3 border rounded" />
+        <input name="email" type="email" placeholder="Your email" required class="p-3 border rounded" />
+        <input name="subject" placeholder="Subject" class="p-3 border rounded sm:col-span-2" />
+        <textarea name="message" placeholder="Message" rows="5" required class="p-3 border rounded sm:col-span-2"></textarea>
+        <button type="submit" 
+                class="sm:col-span-2 inline-flex justify-center items-center gap-2 px-4 py-3 rounded bg-gradient-to-r from-violet-600 to-indigo-500 text-white">
+          Send message
+        </button>
+      </form>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-6 text-center text-sm text-slate-500">
+      © <span id="year"></span> Aditya Roman — Built with ❤️
+    </footer>
+
+  </div>
+
+  <!-- ================= JS ================= -->
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Profile image preview
+    const imgUpload = document.getElementById('imgUpload');
+    const profileImg = document.getElementById('profileImg');
+    imgUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      profileImg.src = URL.createObjectURL(file);
+    });
+
+    // Fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('section, article, header')
+      .forEach(el => { 
+        el.classList.add('fade-up'); 
+        observer.observe(el); 
+      });
+
+    // Contact form (mailto fallback)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      const email = data.get('email');
+      const subject = data.get('subject') || 'Contact from portfolio';
+      const message = data.get('message');
+      const mailto = `mailto:your.email@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message)}`;
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
